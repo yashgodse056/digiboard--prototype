@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>DigiBoard Prototype</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Splash / Get Started -->
+    <main id="screen-splash" class="screen active">
+      <div class="card center">
+        <h1 class="logo">DigiBoard</h1>
+        <p class="tag">A Next Step in Indian Education System</p>
+        <button class="btn primary" data-action="goto" data-target="dashboard">Get Started</button>
+      </div>
+    </main>
+
+    <!-- Dashboard -->
+    <main id="screen-dashboard" class="screen">
+      <div class="card">
+        <h2>Welcome, Host / Student</h2>
+        <div class="row">
+          <button class="btn accent" data-action="goto" data-target="host-init">Host Class</button>
+          <button class="btn" data-action="goto" data-target="join-class">Join Class</button>
+        </div>
+        <div class="row small">
+          <button class="btn ghost" data-action="goto" data-target="splash">‹ Back</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Host Init (show code) -->
+    <main id="screen-host-init" class="screen">
+      <div class="card">
+        <h3>Your class is initiated</h3>
+        <p class="code">Class Code: <span id="host-code">tbt1234</span></p>
+        <div class="row">
+          <button class="btn primary" id="btn-start-class">Start</button>
+          <button class="btn ghost" data-action="goto" data-target="dashboard">‹ Back</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Host Running -->
+    <main id="screen-host-running" class="screen">
+      <div class="card">
+        <div class="host-top">
+          <h2>DigiBoard — Live</h2>
+          <div class="meta">
+            <div>No. of Students <strong id="student-count">0</strong></div>
+            <div>Leave Code: <span id="leave-code">ght567</span></div>
+          </div>
+        </div>
+
+        <div class="grid-keys" id="host-keys">
+          <button class="key">1</button>
+          <button class="key">2</button>
+          <button class="key">3</button>
+          <button class="key plus" id="import-image-btn">＋</button>
+        </div>
+
+        <div class="import-preview" id="import-preview"></div>
+
+        <div class="row small">
+          <button class="btn danger" id="end-class-btn">End Class</button>
+          <button class="btn ghost" data-action="goto" data-target="dashboard">‹ Back</button>
+        </div>
+      </div>
+      <input id="image-input" type="file" accept="image/*" style="display:none" />
+    </main>
+
+    <!-- End Class Confirm -->
+    <div id="modal-end" class="modal">
+      <div class="modal-card">
+        <h3>Are you sure you want to end the class?</h3>
+        <div class="row">
+          <button class="btn danger" id="confirm-end">End Class</button>
+          <button class="btn ghost" id="cancel-end">‹ Back</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Join Class -->
+    <main id="screen-join-class" class="screen">
+      <div class="card">
+        <h3>Join Class</h3>
+        <label class="field">
+          <span>Enter Class Code</span>
+          <input id="join-code" placeholder="eg: tbt1234" />
+        </label>
+        <div class="row">
+          <button class="btn primary" id="btn-join">Join</button>
+          <button class="btn ghost" data-action="goto" data-target="dashboard">‹ Back</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Joined Student View -->
+    <main id="screen-student" class="screen">
+      <div class="card">
+        <h3>Student View</h3>
+        <p>You joined as <strong id="student-no">Student No. 2</strong></p>
+        <div class="grid-keys">
+          <button class="key">1</button>
+          <button class="key">2</button>
+          <button class="key">3</button>
+          <button class="key plus" id="student-import-btn">＋</button>
+        </div>
+
+        <div class="row small">
+          <button class="btn danger" id="student-exit-btn">Exit</button>
+          <button class="btn ghost" data-action="goto" data-target="join-class">‹ Back</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Student Exit Modal -->
+    <div id="modal-student-exit" class="modal">
+      <div class="modal-card">
+        <h3>Enter Exit Code</h3>
+        <input id="exit-code-input" placeholder="eg: ght567" />
+        <div class="row">
+          <button class="btn danger" id="confirm-exit">Exit</button>
+          <button class="btn ghost" id="cancel-exit">‹ Back</button>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">Prototype — ready to push to GitHub</footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
